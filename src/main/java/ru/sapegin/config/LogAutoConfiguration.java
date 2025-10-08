@@ -7,20 +7,20 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
 import org.springframework.kafka.core.KafkaTemplate;
 import ru.sapegin.aspect.LogDatasourceErrorAspect;
-import ru.sapegin.util.ErrorStorage;
+import ru.sapegin.util.ErrorLogStorage;
 
 @Configuration
 @EnableAspectJAutoProxy
 public class LogAutoConfiguration {
 
     @Bean
-    @ConditionalOnBean(ErrorStorage.class)
+    @ConditionalOnBean(ErrorLogStorage.class)
     @ConditionalOnMissingBean
     public LogDatasourceErrorAspect logDatasourceErrorAspect(
             KafkaTemplate<String, Object> kafkaTemplate,
-            ErrorStorage errorStorage
+            ErrorLogStorage errorLogStorage
     ) {
-        return new LogDatasourceErrorAspect(kafkaTemplate, errorStorage);
+        return new LogDatasourceErrorAspect(kafkaTemplate, errorLogStorage);
     }
 }
 

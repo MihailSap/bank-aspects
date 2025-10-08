@@ -12,7 +12,7 @@ import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import ru.sapegin.dto.ErrorLogDTO;
-import ru.sapegin.util.ErrorStorage;
+import ru.sapegin.util.ErrorLogStorage;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -27,7 +27,7 @@ public class LogDatasourceErrorAspect {
     private String applicationName;
 
     private final KafkaTemplate<String, Object> kafkaTemplate;
-    private final ErrorStorage errorStorage;
+    private final ErrorLogStorage errorLogStorage;
 
     @Pointcut("@annotation(ru.sapegin.aspect.annotation.LogDatasourceError)")
     public void errorMethods() {}
@@ -46,10 +46,10 @@ public class LogDatasourceErrorAspect {
             record.headers().add(new RecordHeader("type", "ERROR".getBytes(StandardCharsets.UTF_8)));
             kafkaTemplate.send(record);
             log.warn("Исключение отправлено в топик service_logs");
-            errorStorage.save(errorLogDTO);
+            errorLogStorage.save(errorLogDTO);
         } catch (Exception e) {
             log.warn("Не удалось отправить ошибку в Kafka, сохраняем в БД");
-            errorStorage.save(errorLogDTO);
+            errorLogStorage.save(errorLogDTO);
         }
 
         log.error("Перехвачено исключение: {}", errorLogDTO, exception);

@@ -2,6 +2,6 @@ package ru.sapegin.util;
 
 import ru.sapegin.dto.ErrorLogDTO;
 
-public interface ErrorStorage {
+public interface ErrorLogStorage {
     void save(ErrorLogDTO errorLogDTO);
 }

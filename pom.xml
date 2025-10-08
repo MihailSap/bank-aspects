@@ -6,7 +6,7 @@
 
     <groupId>ru.sapegin</groupId>
     <artifactId>bank-aspects</artifactId>
-    <version>0.0.6</version>
+    <version>0.0.9</version>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
