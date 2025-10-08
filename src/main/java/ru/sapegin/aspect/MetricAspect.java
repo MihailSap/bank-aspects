@@ -16,7 +16,6 @@ import ru.sapegin.dto.MetricDTO;
 
 @Slf4j
 @Aspect
-@Component
 @RequiredArgsConstructor(onConstructor_ = {@Autowired})
 public class MetricAspect {
     @Value("${limit.time.method-execution}")
