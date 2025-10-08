@@ -7,7 +7,6 @@ import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 import ru.sapegin.dto.RequestLogDTO;
@@ -17,7 +16,6 @@ import java.time.Instant;
 
 @Slf4j
 @Aspect
-@Component
 @RequiredArgsConstructor
 public class HttpOutcomeRequestLogAspect {
 

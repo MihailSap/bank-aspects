@@ -1,7 +1,8 @@
 package ru.sapegin.util;
 
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+import ru.sapegin.config.CachedProperties;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -9,10 +10,14 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 public class CacheStorage<K, V> {
 
-    @Value("${limit.time.cache-storage}")
-    private Long cacheTimeLimit;
+    private final CachedProperties properties;
 
     private final Map<K, CacheEntry<V>> storage = new ConcurrentHashMap<>();
+
+    @Autowired
+    public CacheStorage(CachedProperties properties) {
+        this.properties = properties;
+    }
 
     public V get(K key) {
         var cacheEntry = storage.get(key);
@@ -22,7 +27,7 @@ public class CacheStorage<K, V> {
 
         var currentTime = System.currentTimeMillis();
         var entryTime = cacheEntry.getTimestamp();
-        if(currentTime - entryTime > cacheTimeLimit) {
+        if(currentTime - entryTime > properties.getTimeLimit()) {
             storage.remove(key);
             return null;
         }

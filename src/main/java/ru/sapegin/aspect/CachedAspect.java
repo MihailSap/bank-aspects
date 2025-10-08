@@ -7,7 +7,6 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Pointcut;
 import org.aspectj.lang.reflect.MethodSignature;
-import org.springframework.stereotype.Component;
 import ru.sapegin.aspect.annotation.Cached;
 import ru.sapegin.util.CacheEntry;
 import ru.sapegin.util.CacheStorage;

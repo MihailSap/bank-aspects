@@ -46,7 +46,6 @@ public class LogDatasourceErrorAspect {
             record.headers().add(new RecordHeader("type", "ERROR".getBytes(StandardCharsets.UTF_8)));
             kafkaTemplate.send(record);
             log.warn("Исключение отправлено в топик service_logs");
-            errorLogStorage.save(errorLogDTO);
         } catch (Exception e) {
             log.warn("Не удалось отправить ошибку в Kafka, сохраняем в БД");
             errorLogStorage.save(errorLogDTO);
