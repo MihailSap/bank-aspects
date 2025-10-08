@@ -1,0 +1,4 @@
+limit:
+  time:
+    method-execution: 100
+    cache-storage: 10000
