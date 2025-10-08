@@ -8,8 +8,6 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.common.header.internals.RecordHeader;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-import ru.sapegin.dto.ErrorLogDTO;
 import ru.sapegin.dto.RequestLogDTO;
 import ru.sapegin.service.LogServiceI;
 
@@ -24,11 +22,6 @@ public class LogServiceImpl implements LogServiceI {
     private final KafkaTemplate<String, Object> kafkaTemplate;
 
     private final ObjectMapper objectMapper;
-
-    @Override
-    public void create(ErrorLogDTO errorLogDTO) {
-
-    }
 
     @Override
     public String getParsedParams(String params){
